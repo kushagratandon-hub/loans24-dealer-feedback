@@ -19,8 +19,8 @@
   .tag{display:block;font-weight:600;font-size:10.5px;opacity:.85;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
   h1{font-size:24px;font-weight:800;letter-spacing:-.5px;margin:14px 0 4px}
   .hsub{opacity:.9;font-size:14.5px;max-width:60ch}
-  main{margin-top:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+  main.wrap{margin-top:16px}
+  .card{scroll-margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
   .card h2{margin:0 0 4px;font-size:17px}.lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
   .field{margin-bottom:16px}
   label.lab{display:block;font-weight:650;font-size:13px;margin-bottom:6px;color:var(--ink-soft)}
@@ -37,7 +37,7 @@
   .combo-addrow{border-top:1px dashed var(--i200);background:#FBFBFE}
   .combo-add{color:var(--i700);font-weight:700}.combo-empty{padding:12px 13px;color:var(--muted);font-size:13px}
   .reasons{display:flex;flex-wrap:wrap;gap:8px}
-  .rchip{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink-soft);transition:.12s;user-select:none}
+  .rchip{font-family:inherit;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink-soft);transition:.12s;user-select:none}
   .rchip:hover{border-color:var(--i600)}.rchip.sel{background:var(--i600);border-color:var(--i600);color:#fff}
   .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font:inherit;font-weight:700;background:var(--i600);color:#fff;padding:13px 22px;border-radius:12px;font-size:15px;transition:.15s}
   .btn:hover{background:var(--i700)}.btn:disabled{opacity:.55;cursor:not-allowed}
@@ -45,18 +45,18 @@
   .banner{border-radius:11px;padding:11px 14px;font-size:13px;margin-bottom:14px;display:none;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}
   .banner.show{display:block}
   .hidden{display:none!important}
-  .success{text-align:center;padding:28px 8px}
+  .success{text-align:center;padding:20px 0 8px}
   .success .ok{width:58px;height:58px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;margin:0 auto 14px;font-size:30px;font-weight:800}
   .spin{display:inline-block;width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
   /* WhatsApp lead CTA on the success screen */
-  .wa-cta{margin:6px 0 16px;padding:20px 18px;border-radius:16px;text-align:center;
+  .wa-cta{margin:6px 0 16px;padding:20px 12px;border-radius:16px;text-align:center;
     background:linear-gradient(135deg,#E8FBF0,#D6F7E4);border:1.5px solid #9EE6BE}
-  .wa-cta-head{font-weight:800;font-size:17.5px;color:#065F46;line-height:1.35;margin-bottom:6px}
+  .wa-cta-head{font-weight:800;font-size:17.5px;color:#065F46;line-height:1.35;margin-bottom:6px;text-wrap:balance}
   .wa-cta-sub{font-size:13.5px;color:#047857;line-height:1.5;margin:0 0 16px}
   .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    background:#25D366;color:#fff;font-weight:800;font-size:16px;padding:14px 26px;border-radius:12px;
+    background:#25D366;color:#fff;font-weight:800;font-size:clamp(14px,4vw,16px);white-space:nowrap;padding:15px clamp(12px,4vw,26px);border-radius:12px;
     text-decoration:none;box-shadow:0 12px 26px -8px rgba(37,211,102,.65);transition:.15s}
   .wa-btn:hover{background:#1EBE5A;transform:translateY(-1px)}
   .wa-btn svg{width:22px;height:22px;fill:#fff;flex:none}
@@ -64,46 +64,68 @@
     font:inherit;font-weight:600;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   .again-link:hover{color:var(--ink-soft)}
   /* Payout grid + scrolling offers ticker in the header */
-  .payout{margin-top:18px}
-  .payout-ttl{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#fff;padding:6px 13px;border-radius:999px}
-  .slabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .slab{display:flex;flex-direction:column;align-items:center;gap:1px;flex:1 1 84px;min-width:84px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 8px}
-  .sl-range{font-size:11px;font-weight:600;color:#CED4FF;white-space:nowrap}
-  .sl-pct{font-size:18px;font-weight:800;color:#6EF3B0;line-height:1.1}
-  .slab-note{margin-top:10px;font-size:11.8px;color:#C9CEF5;line-height:1.5}
+  header .wrap{padding-bottom:0}
+  .payout{margin-top:14px}
+  .pay-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+  .pay-ttl{font-weight:800;font-size:15px}
+  .pay-ttl b{color:#6EF3B0;font-weight:800}
+  .pay-unit{font-size:11.5px;font-weight:600;color:#CED4FF}
+  .slabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+  .slab{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:8px 2px}
+  .sl-range{font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+  .sl-pct{font-size:16px;font-weight:800;color:#6EF3B0;line-height:1.2}
+  .sl-base{font-size:10px;font-weight:600;color:#CED4FF;white-space:nowrap}
+  .slab-note{margin:8px 0 0;font-size:11.5px;color:#CED4FF;line-height:1.45}
   .slab-note b{color:#fff;font-weight:700}
-  .ticker{margin-top:18px;overflow:hidden;background:rgba(2,8,34,.42);border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.06)}
-  .ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:tick 42s linear infinite}
+  .ticker{margin-top:14px;overflow:hidden;background:rgba(2,8,34,.42);border-top:1px solid rgba(255,255,255,.14)}
+  .ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:tick 48s linear infinite}
   .ticker:hover .ticker-track{animation-play-state:paused}
-  .ticker-seg{display:inline-block;padding:9px 0;font-size:12.3px;font-weight:600;color:#E8EAFF}
+  .ticker-seg{display:inline-block;padding:9px 0;font-size:12.5px;font-weight:600;color:#E8EAFF}
   .ticker-seg b{color:#6EF3B0;font-weight:800}
   .ticker-seg i{font-style:normal;color:#8E97D8;padding:0 12px}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .ticker{overflow-x:auto}.ticker-track{animation:none}.ticker-seg[aria-hidden]{display:none}
+  }
+  @media (min-width:900px){
+    header .wrap{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;align-items:center}
+    .payout{margin-top:0}
+    .pay-ttl{font-size:17px}
+    .slab{padding:12px 4px}
+    .sl-range{font-size:13px}.sl-pct{font-size:21px}.sl-base{font-size:11px}
+    .slab-note{font-size:12px}
+    .ticker{margin-top:22px}
+  }
 </style>
 </head>
 <body>
   <header>
     <div class="wrap">
+      <div class="intro">
       <span class="logochip"><img src="data:image/png;base64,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" alt="Loans24" /></span>
       <span class="tag">A Cars24 Company</span>
       <h1>Why did you stop working with us?</h1>
       <p class="hsub">If you&rsquo;ve paused or stopped sending files to Loans24, we&rsquo;d genuinely value knowing why. Your feedback helps us fix what went wrong and earn your business back.</p>
-      <div class="payout">
-        <span class="payout-ttl">&#128176; Dealer Payout &mdash; earn up to <b style="color:#6EF3B0">5.50%</b></span>
-        <div class="slabs">
-          <div class="slab"><span class="sl-range">&#8377;0&ndash;10 L</span><span class="sl-pct">4.00%</span></div>
-          <div class="slab"><span class="sl-range">&#8377;10&ndash;25 L</span><span class="sl-pct">4.25%</span></div>
-          <div class="slab"><span class="sl-range">&#8377;25&ndash;40 L</span><span class="sl-pct">4.75%</span></div>
-          <div class="slab"><span class="sl-range">&#8377;40&ndash;60 L</span><span class="sl-pct">5.00%</span></div>
-          <div class="slab"><span class="sl-range">&#8377;60 L+</span><span class="sl-pct">5.50%</span></div>
-        </div>
-        <div class="slab-note">Final = base <b>3.00&ndash;4.50%</b> + <b>1% WhatsApp booster</b> &nbsp;&middot;&nbsp; all slabs inclusive of GST</div>
       </div>
+      <section class="payout" aria-label="Dealer payout slabs">
+        <div class="pay-head">
+          <span class="pay-ttl">&#128176; Dealer payout: up to <b>5.50%</b></span>
+          <span class="pay-unit">by gross disbursal (&#8377; lakh)</span>
+        </div>
+        <div class="slabs">
+          <div class="slab"><span class="sl-range">0&ndash;10 L</span><span class="sl-pct">4.00%</span><span class="sl-base">3.00% + 1%</span></div>
+          <div class="slab"><span class="sl-range">10&ndash;25 L</span><span class="sl-pct">4.25%</span><span class="sl-base">3.25% + 1%</span></div>
+          <div class="slab"><span class="sl-range">25&ndash;40 L</span><span class="sl-pct">4.75%</span><span class="sl-base">3.75% + 1%</span></div>
+          <div class="slab"><span class="sl-range">40&ndash;60 L</span><span class="sl-pct">5.00%</span><span class="sl-base">4.00% + 1%</span></div>
+          <div class="slab"><span class="sl-range">60 L+</span><span class="sl-pct">5.50%</span><span class="sl-base">4.50% + 1%</span></div>
+        </div>
+        <p class="slab-note"><b>Final payout</b> = base + 1% booster on WhatsApp-sourced files. Inclusive of GST.</p>
+      </section>
     </div>
-    <div class="ticker" aria-hidden="true">
+    <div class="ticker">
       <div class="ticker-track">
-        <span class="ticker-seg">&#9889; Extra <b>1% Booster</b> on all WhatsApp-sourced files <i>&bull;</i> &#128200; Enhanced ROI: <b>12.49%</b> on &#8377;10L+ &middot; <b>11.49%</b> on &#8377;15L+ &middot; <b>10.49%</b> on &#8377;18L+ <i>&bull;</i> &#129534; <b>Zero PF</b> on all files above &#8377;8L+ <i>&bull;</i> &#127873; Quarterly bonus: &gt;&#8377;1Cr <b>&#8377;1,00,000</b> &middot; &gt;&#8377;2Cr <b>&#8377;2,00,000</b> &middot; &gt;&#8377;3Cr <b>&#8377;3,00,000</b> <i>&bull;</i> &#128175; Unnati: up to <b>100%</b> interest cashback on 3+ DCF disbursals/month <i>&bull;</i> &#128201; Unnati ROI drops as your monthly DCF volume grows <i>&bull;</i> &#9888;&#65039; Loan &lt; &#8377;1.5L &rarr; flat 1% &middot; Tenure &le; 23 months &rarr; flat 1% &middot; PMAX &rarr; no payout <i>&bull;</i>&nbsp;&nbsp;&nbsp;</span>
-        <span class="ticker-seg">&#9889; Extra <b>1% Booster</b> on all WhatsApp-sourced files <i>&bull;</i> &#128200; Enhanced ROI: <b>12.49%</b> on &#8377;10L+ &middot; <b>11.49%</b> on &#8377;15L+ &middot; <b>10.49%</b> on &#8377;18L+ <i>&bull;</i> &#129534; <b>Zero PF</b> on all files above &#8377;8L+ <i>&bull;</i> &#127873; Quarterly bonus: &gt;&#8377;1Cr <b>&#8377;1,00,000</b> &middot; &gt;&#8377;2Cr <b>&#8377;2,00,000</b> &middot; &gt;&#8377;3Cr <b>&#8377;3,00,000</b> <i>&bull;</i> &#128175; Unnati: up to <b>100%</b> interest cashback on 3+ DCF disbursals/month <i>&bull;</i> &#128201; Unnati ROI drops as your monthly DCF volume grows <i>&bull;</i> &#9888;&#65039; Loan &lt; &#8377;1.5L &rarr; flat 1% &middot; Tenure &le; 23 months &rarr; flat 1% &middot; PMAX &rarr; no payout <i>&bull;</i>&nbsp;&nbsp;&nbsp;</span>
+        <span class="ticker-seg">&#9889; <b>1% booster</b> on all WhatsApp-sourced files <i aria-hidden="true">&bull;</i> &#128200; Enhanced ROI: <b>12.49%</b> on 10L+ files &middot; <b>11.49%</b> on 15L+ files &middot; <b>10.49%</b> on 18L+ files <i aria-hidden="true">&bull;</i> &#129534; <b>PF 0</b> on all files above 8L <i aria-hidden="true">&bull;</i> &#127873; Quarterly bonus on own-book disbursal: above &#8377;1 Cr <b>&#8377;1,00,000</b> &middot; above &#8377;2 Cr <b>&#8377;2,00,000</b> &middot; above &#8377;3 Cr <b>&#8377;3,00,000</b> <i aria-hidden="true">&bull;</i> &#128175; Unnati: up to <b>100% interest cashback</b> on 3 or more DCF disbursals in the month <i aria-hidden="true">&bull;</i> &#128201; Unnati ROI drops as your monthly DCF disbursal volume grows <i aria-hidden="true">&bull;</i> &#128204; T&amp;C: loan below &#8377;1.5 lakh, flat 1% payout &middot; tenure up to 23 months, flat 1% payout &middot; PMAX disbursals, no payout &middot; all slabs inclusive of GST <i aria-hidden="true">&bull;</i> </span>
+        <span class="ticker-seg" aria-hidden="true">&#9889; <b>1% booster</b> on all WhatsApp-sourced files <i aria-hidden="true">&bull;</i> &#128200; Enhanced ROI: <b>12.49%</b> on 10L+ files &middot; <b>11.49%</b> on 15L+ files &middot; <b>10.49%</b> on 18L+ files <i aria-hidden="true">&bull;</i> &#129534; <b>PF 0</b> on all files above 8L <i aria-hidden="true">&bull;</i> &#127873; Quarterly bonus on own-book disbursal: above &#8377;1 Cr <b>&#8377;1,00,000</b> &middot; above &#8377;2 Cr <b>&#8377;2,00,000</b> &middot; above &#8377;3 Cr <b>&#8377;3,00,000</b> <i aria-hidden="true">&bull;</i> &#128175; Unnati: up to <b>100% interest cashback</b> on 3 or more DCF disbursals in the month <i aria-hidden="true">&bull;</i> &#128201; Unnati ROI drops as your monthly DCF disbursal volume grows <i aria-hidden="true">&bull;</i> &#128204; T&amp;C: loan below &#8377;1.5 lakh, flat 1% payout &middot; tenure up to 23 months, flat 1% payout &middot; PMAX disbursals, no payout &middot; all slabs inclusive of GST <i aria-hidden="true">&bull;</i> </span>
       </div>
     </div>
   </header>
@@ -116,7 +138,7 @@
       <div class="field">
         <label class="lab" for="dealerInput">Your dealership <span class="req">*</span></label>
         <div class="combo">
-          <input type="text" id="dealerInput" placeholder="Type your dealership name or dealer code" autocomplete="off" />
+          <input type="text" id="dealerInput" placeholder="Dealership name or code" autocomplete="off" />
           <div class="combo-list" id="dealerList"></div>
         </div>
         <div class="hint">Type your dealership name or code &mdash; pick the match, or if it&rsquo;s not listed just type it in full.</div>
@@ -155,7 +177,7 @@
         <p class="lead" id="okMsg" style="margin:8px 0 16px"></p>
 
         <div class="wa-cta">
-          <div class="wa-cta-head">Got a loan file ready? Start sending us leads &mdash; directly &#128640;</div>
+          <div class="wa-cta-head">Got a loan file ready? Start sending us leads &mdash; directly&nbsp;&#128640;</div>
           <p class="wa-cta-sub">Skip the wait &mdash; share your next case with us on WhatsApp and our team gets on it right away.</p>
           <a class="wa-btn" id="waBtn" href="https://shorturl.at/V3KOA" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.892c0 2.096.549 4.142 1.595 5.945L0 24l6.304-1.654a11.881 11.881 0 005.684 1.448h.005c6.582 0 11.941-5.359 11.944-11.893 0-3.18-1.239-6.165-3.489-8.411"/></svg>
@@ -174,10 +196,10 @@
   // ===== Google Form (Cars24) endpoint + field IDs =====
   var ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLSfmIK_n85aQ8fmSyfuuW1p5ru7LlGEcp39ODjYJMhWzxscMhw/formResponse";
   var F={type:"entry.832189813",dealership:"entry.1142201319",reason:"entry.1598485564",reasonOther:"entry.20447667",details:"entry.1254325922",name:"entry.1374896448",contact:"entry.464189065",city:"entry.1150191459"};
-  function postToForm(obj){
+  function postToForm(obj,leaving){
     var body=new URLSearchParams();
     Object.keys(obj).forEach(function(k){ body.append(k,obj[k]); });
-    return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body});
+    return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body,keepalive:!!leaving});
   }
   // Dealership list (Name + Dealer Code) loaded from dealers.json in the same folder
   var DEALERS=[];
@@ -185,7 +207,7 @@
   var REASONS=["Issue","Payout Related","Holdback Related","Team Issue","Other"];
   var REASON_LABELS={"Issue":"Service / process issue","Payout Related":"Payout related","Holdback Related":"Holdback related","Team Issue":"Team / relationship","Other":"Other"};
   function $(id){return document.getElementById(id);}
-  var selectedReason="", lastRecorded="", submittedLead=null;
+  var selectedReason="", lastRecorded="", submittedLead=null, waClickSent=false;
 
   REASONS.forEach(function(r){
     var b=document.createElement("button");b.type="button";b.className="rchip";b.textContent=REASON_LABELS[r];b.setAttribute("data-v",r);
@@ -216,7 +238,10 @@
     list.classList.add("open");
   }
   function pick(d){inp.value=d;list.classList.remove("open");recordSelection();}
-  function recordSelection(){var v=inp.value.trim();if(v && v!==lastRecorded){lastRecorded=v;try{var o={};o[F.type]="Selected only";o[F.dealership]=v;postToForm(o);}catch(e){}}}
+  function recordSelection(){var v=inp.value.trim();if(v && v!==lastRecorded){lastRecorded=v;try{var o={};o[F.type]="Selected only";o[F.dealership]=v;postToForm(o,true).catch(function(){lastRecorded="";});}catch(e){}}}
+  // Also capture a typed name when the dealer closes the tab or switches app without leaving the field
+  window.addEventListener("pagehide",recordSelection);
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")recordSelection();});
   inp.addEventListener("focus",render);
   inp.addEventListener("input",render);
   inp.addEventListener("blur",function(){setTimeout(function(){list.classList.remove("open");recordSelection();},150);});
@@ -241,10 +266,10 @@
     o[F.type]="Submitted";o[F.dealership]=dealership;o[F.reason]=selectedReason;
     o[F.reasonOther]=selectedReason==="Other"?other:"";o[F.details]=$("details").value.trim();
     o[F.name]=$("name").value.trim();o[F.contact]=$("contact").value.trim();o[F.city]=$("city").value.trim();
-    submittedLead={d:dealership,n:o[F.name],c:o[F.contact]};
+    submittedLead={d:dealership,n:o[F.name],c:o[F.contact]};waClickSent=false;
     var btn=$("submitBtn");btn.disabled=true;var old=btn.innerHTML;btn.innerHTML='<span class="spin"></span> Submitting\u2026';
-    postToForm(o).then(done).catch(done);
-    function done(){btn.disabled=false;btn.innerHTML=old;$("okMsg").textContent="We\u2019ve received your feedback about "+dealership+". We truly appreciate it.";$("formCard").classList.add("hidden");$("okCard").classList.remove("hidden");window.scrollTo(0,0);}
+    postToForm(o).then(done,function(){btn.innerHTML=old;fail("Could not submit. Please check your internet connection and try again.");});
+    function done(){btn.disabled=false;btn.innerHTML=old;$("okMsg").textContent="We\u2019ve received your feedback about "+dealership+". We truly appreciate it.";$("formCard").classList.add("hidden");$("okCard").classList.remove("hidden");$("okCard").scrollIntoView({block:"start"});}
     function fail(m){err.textContent=m;err.classList.add("show");btn.disabled=false;return false;}
   };
   function fail(m){var err=$("err");err.textContent=m;err.classList.add("show");}
@@ -254,9 +279,14 @@
     $("otherWrap").classList.add("hidden");$("okCard").classList.add("hidden");$("formCard").classList.remove("hidden");window.scrollTo(0,0);
   };
 
-  // Track dealers who click the WhatsApp "Give a Lead" button (separate row, Type = WhatsApp Lead Click)
-  var waBtn=$("waBtn");
-  if(waBtn){waBtn.addEventListener("click",function(){try{var o={};o[F.type]="WhatsApp Lead Click";if(submittedLead){o[F.dealership]=submittedLead.d;o[F.name]=submittedLead.n;o[F.contact]=submittedLead.c;}postToForm(o);}catch(e){}});}
+  // Track dealers who tap the WhatsApp button: one "WhatsApp Lead Click" row per submission
+  $("waBtn").addEventListener("click",function(){
+    if(waClickSent||!submittedLead)return;
+    waClickSent=true;
+    var o={};
+    o[F.type]="WhatsApp Lead Click";o[F.dealership]=submittedLead.d;o[F.name]=submittedLead.n;o[F.contact]=submittedLead.c;
+    postToForm(o,true).catch(function(){waClickSent=false;});
+  });
 
   // Load the full dealership list; combobox updates as soon as it arrives
   fetch("dealers.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
