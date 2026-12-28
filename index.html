@@ -123,9 +123,8 @@
     Object.keys(obj).forEach(function(k){ body.append(k,obj[k]); });
     return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body});
   }
-  // ===== EDIT THIS LIST: paste your real dealership names =====
-  var DEALERS=["Sample Motors Pvt Ltd","Sample Auto World","Sample Car Hub","Sample Wheels & Co","Sample Automobiles"];
-  // ===========================================================
+  // Dealership list (Name + Dealer Code) loaded from dealers.json in the same folder
+  var DEALERS=[];
 
   var REASONS=["Issue","Payout Related","Holdback Related","Team Issue","Other"];
   var REASON_LABELS={"Issue":"Service / process issue","Payout Related":"Payout related","Holdback Related":"Holdback related","Team Issue":"Team / relationship","Other":"Other"};
@@ -188,6 +187,12 @@
     var ch=$("reasonChips").children;for(var i=0;i<ch.length;i++)ch[i].classList.remove("sel");
     $("otherWrap").classList.add("hidden");$("okCard").classList.add("hidden");$("formCard").classList.remove("hidden");window.scrollTo(0,0);
   };
+
+  // Load the full dealership list; combobox updates as soon as it arrives
+  fetch("dealers.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    DEALERS=Array.isArray(d)?d:[];
+    if(document.activeElement===inp){render();}
+  }).catch(function(){});
 </script>
 </body>
 </html>
