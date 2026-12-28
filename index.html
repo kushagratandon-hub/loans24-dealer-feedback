@@ -11,24 +11,28 @@
     --i50:#EEEDFD;--i100:#DEDCFB;--i200:#BFBBF6;--i600:#3B36EA;--i700:#2E2AC2;--i900:#03174A;
     --red:#DC2626;--green:#059669;--green-bg:#ECFDF5;--shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px -12px rgba(49,46,129,.18);}
   *{box-sizing:border-box}html,body{margin:0}
+  /* stops iPhone Safari from enlarging the long ticker line */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{font-family:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
-  header{background:linear-gradient(135deg,var(--i900),var(--i700) 60%,var(--i600));color:#fff;padding:22px 0 0}
-  .logochip{background:#fff;border-radius:12px;padding:9px 14px;box-shadow:0 6px 18px rgba(3,23,74,.22);display:inline-flex}
-  .logochip img{height:30px;width:auto;display:block}
-  .tag{display:block;font-weight:600;font-size:10.5px;opacity:.85;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
-  h1{font-size:24px;font-weight:800;letter-spacing:-.5px;margin:14px 0 4px}
-  .hsub{opacity:.9;font-size:14.5px;max-width:60ch}
-  main.wrap{margin-top:16px}
-  .card{scroll-margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+  header{background:linear-gradient(135deg,var(--i900),var(--i700) 60%,var(--i600));color:#fff;padding:12px 0 0}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logochip{background:#fff;border-radius:8px;padding:5px 9px 5px 5px;display:inline-flex}
+  .logochip img{height:18px;width:auto;display:block}
+  .tag{font-weight:600;font-size:9.5px;opacity:.8;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:clamp(15px,4.9vw,26px);font-weight:800;letter-spacing:-.4px;line-height:1.22;margin:10px 0 0;text-wrap:balance}
+  .hsub{opacity:.85;font-size:12.5px;line-height:1.4;margin:3px 0 0}
+  main.wrap{margin-top:12px}
+  .card{scroll-margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
   .card h2{margin:0 0 4px;font-size:17px}.lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
   .field{margin-bottom:16px}
-  label.lab{display:block;font-weight:650;font-size:13px;margin-bottom:6px;color:var(--ink-soft)}
+  .lab{display:block;font-weight:700;font-size:14px;line-height:1.35;margin-bottom:7px;color:var(--ink)}
   .req{color:var(--red);font-weight:700}.opt{color:var(--muted);font-weight:500}
   input,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;font:inherit;color:var(--ink);background:#fff;outline:none;transition:.15s}
   input:focus,textarea:focus{border-color:var(--i600);box-shadow:0 0 0 4px var(--i50)}
-  textarea{min-height:100px;resize:vertical}
-  .hint{font-size:12px;color:var(--muted);margin-top:5px}
+  textarea{display:block;min-height:76px;resize:vertical}
+  input::placeholder,textarea::placeholder{color:#7C889C;opacity:1;font-size:14.5px}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini .wide{grid-column:1/-1}
   .combo{position:relative}
   .combo-list{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:250px;overflow:auto;display:none}
   .combo-list.open{display:block}
@@ -37,10 +41,12 @@
   .combo-addrow{border-top:1px dashed var(--i200);background:#FBFBFE}
   .combo-add{color:var(--i700);font-weight:700}.combo-empty{padding:12px 13px;color:var(--muted);font-size:13px}
   .reasons{display:flex;flex-wrap:wrap;gap:8px}
-  .rchip{font-family:inherit;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink-soft);transition:.12s;user-select:none}
+  .reasons .rchip{flex:1 1 auto;min-height:44px}
+  .rchip{font-family:inherit;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-soft);transition:.12s;user-select:none}
   .rchip:hover{border-color:var(--i600)}.rchip.sel{background:var(--i600);border-color:var(--i600);color:#fff}
   .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font:inherit;font-weight:700;background:var(--i600);color:#fff;padding:13px 22px;border-radius:12px;font-size:15px;transition:.15s}
   .btn:hover{background:var(--i700)}.btn:disabled{opacity:.55;cursor:not-allowed}
+  #submitBtn{width:100%;justify-content:center;min-height:48px}
   .btn.ghost{background:#fff;color:var(--i700);border:1.5px solid var(--i200)}
   .banner{border-radius:11px;padding:11px 14px;font-size:13px;margin-bottom:14px;display:none;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}
   .banner.show{display:block}
@@ -63,38 +69,46 @@
   .again-link{display:inline-block;margin-top:4px;background:none;border:none;cursor:pointer;
     font:inherit;font-weight:600;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   .again-link:hover{color:var(--ink-soft)}
-  /* Payout grid + scrolling offers ticker in the header */
+  /* Payout strip + scrolling offers ticker in the header */
   header .wrap{padding-bottom:0}
-  .payout{margin-top:14px}
-  .pay-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
-  .pay-ttl{font-weight:800;font-size:15px}
+  .payout{margin-top:10px}
+  .pay-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;white-space:nowrap}
+  .pay-ttl{font-weight:700;font-size:13px}
   .pay-ttl b{color:#6EF3B0;font-weight:800}
-  .pay-unit{font-size:11.5px;font-weight:600;color:#CED4FF}
-  .slabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
-  .slab{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:8px 2px}
-  .sl-range{font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
-  .sl-pct{font-size:16px;font-weight:800;color:#6EF3B0;line-height:1.2}
-  .sl-base{font-size:10px;font-weight:600;color:#CED4FF;white-space:nowrap}
-  .slab-note{margin:8px 0 0;font-size:11.5px;color:#CED4FF;line-height:1.45}
-  .slab-note b{color:#fff;font-weight:700}
-  .ticker{margin-top:14px;overflow:hidden;background:rgba(2,8,34,.42);border-top:1px solid rgba(255,255,255,.14)}
-  .ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:tick 48s linear infinite}
+  .pay-unit{font-size:11px;font-weight:500;color:#CED4FF}
+  .slabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:5px;background:rgba(255,255,255,.12);border-radius:10px}
+  .slab{display:flex;flex-direction:column;align-items:center;padding:5px 1px 6px}
+  .slab + .slab{border-left:1px solid rgba(255,255,255,.16)}
+  .sl-range{font-size:11px;font-weight:600;color:#DDE1FF;white-space:nowrap;line-height:1.4}
+  .sl-pct{font-size:15px;font-weight:800;color:#fff;line-height:1.25}
+  .ticker{margin-top:10px;overflow:hidden;background:rgba(2,8,34,.42)}
+  .ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:tick 45s linear infinite}
   .ticker:hover .ticker-track{animation-play-state:paused}
-  .ticker-seg{display:inline-block;padding:9px 0;font-size:12.5px;font-weight:600;color:#E8EAFF}
-  .ticker-seg b{color:#6EF3B0;font-weight:800}
-  .ticker-seg i{font-style:normal;color:#8E97D8;padding:0 12px}
+  .ticker-seg{display:inline-block;padding:6px 0;font-size:12px;font-weight:500;color:#DDE1FF}
+  .ticker-seg b{color:#fff;font-weight:700}
+  .ticker-seg i{font-style:normal;color:#8E97D8;padding:0 10px}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){
     .ticker{overflow-x:auto}.ticker-track{animation:none}.ticker-seg[aria-hidden]{display:none}
   }
+  @media (min-width:600px){
+    header{padding-top:18px}
+    .logochip img{height:22px}
+    main.wrap{margin-top:16px}
+    .card{padding:22px}
+    .mini{grid-template-columns:repeat(3,1fr)}.mini .wide{grid-column:auto}
+    #submitBtn{width:auto;padding-left:34px;padding-right:34px}
+  }
   @media (min-width:900px){
-    header .wrap{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;align-items:center}
+    header{padding-top:22px}
+    header .wrap{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:center}
+    .brand{justify-content:flex-start}
+    h1{margin-top:12px}.hsub{font-size:14px}
     .payout{margin-top:0}
-    .pay-ttl{font-size:17px}
-    .slab{padding:12px 4px}
-    .sl-range{font-size:13px}.sl-pct{font-size:21px}.sl-base{font-size:11px}
-    .slab-note{font-size:12px}
-    .ticker{margin-top:22px}
+    .pay-ttl{font-size:16px}.pay-unit{font-size:12.5px}
+    .slabs{margin-top:8px}.slab{padding:9px 2px 10px}
+    .sl-range{font-size:13px}.sl-pct{font-size:20px}
+    .ticker{margin-top:18px}
   }
 </style>
 </head>
@@ -102,51 +116,42 @@
   <header>
     <div class="wrap">
       <div class="intro">
-      <span class="logochip"><img src="data:image/png;base64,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" alt="Loans24" /></span>
-      <span class="tag">A Cars24 Company</span>
-      <h1>Why did you stop working with us?</h1>
-      <p class="hsub">If you&rsquo;ve paused or stopped sending files to Loans24, we&rsquo;d genuinely value knowing why. Your feedback helps us fix what went wrong and earn your business back.</p>
+        <div class="brand"><span class="logochip"><img src="data:image/png;base64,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" alt="Loans24" /></span><span class="tag">A Cars24 Company</span></div>
+        <h1>Why did you stop working with us?</h1>
+        <p class="hsub">Takes 1 minute. Your answer helps us fix it.</p>
       </div>
       <section class="payout" aria-label="Dealer payout slabs">
-        <div class="pay-head">
-          <span class="pay-ttl">&#128176; Dealer payout: up to <b>5.50%</b></span>
-          <span class="pay-unit">by gross disbursal (&#8377; lakh)</span>
-        </div>
+        <div class="pay-head"><span class="pay-ttl">Payout up to <b>5.50%</b></span><span class="pay-unit">with 1% WhatsApp booster</span></div>
         <div class="slabs">
-          <div class="slab"><span class="sl-range">0&ndash;10 L</span><span class="sl-pct">4.00%</span><span class="sl-base">3.00% + 1%</span></div>
-          <div class="slab"><span class="sl-range">10&ndash;25 L</span><span class="sl-pct">4.25%</span><span class="sl-base">3.25% + 1%</span></div>
-          <div class="slab"><span class="sl-range">25&ndash;40 L</span><span class="sl-pct">4.75%</span><span class="sl-base">3.75% + 1%</span></div>
-          <div class="slab"><span class="sl-range">40&ndash;60 L</span><span class="sl-pct">5.00%</span><span class="sl-base">4.00% + 1%</span></div>
-          <div class="slab"><span class="sl-range">60 L+</span><span class="sl-pct">5.50%</span><span class="sl-base">4.50% + 1%</span></div>
+          <div class="slab"><span class="sl-range">0&ndash;10 L</span><span class="sl-pct">4.00%</span></div>
+          <div class="slab"><span class="sl-range">10&ndash;25 L</span><span class="sl-pct">4.25%</span></div>
+          <div class="slab"><span class="sl-range">25&ndash;40 L</span><span class="sl-pct">4.75%</span></div>
+          <div class="slab"><span class="sl-range">40&ndash;60 L</span><span class="sl-pct">5.00%</span></div>
+          <div class="slab"><span class="sl-range">60 L+</span><span class="sl-pct">5.50%</span></div>
         </div>
-        <p class="slab-note"><b>Final payout</b> = base + 1% booster on WhatsApp-sourced files. Inclusive of GST.</p>
       </section>
     </div>
     <div class="ticker">
       <div class="ticker-track">
-        <span class="ticker-seg">&#9889; <b>1% booster</b> on all WhatsApp-sourced files <i aria-hidden="true">&bull;</i> &#128200; Enhanced ROI: <b>12.49%</b> on 10L+ files &middot; <b>11.49%</b> on 15L+ files &middot; <b>10.49%</b> on 18L+ files <i aria-hidden="true">&bull;</i> &#129534; <b>PF 0</b> on all files above 8L <i aria-hidden="true">&bull;</i> &#127873; Quarterly bonus on own-book disbursal: above &#8377;1 Cr <b>&#8377;1,00,000</b> &middot; above &#8377;2 Cr <b>&#8377;2,00,000</b> &middot; above &#8377;3 Cr <b>&#8377;3,00,000</b> <i aria-hidden="true">&bull;</i> &#128175; Unnati: up to <b>100% interest cashback</b> on 3 or more DCF disbursals in the month <i aria-hidden="true">&bull;</i> &#128201; Unnati ROI drops as your monthly DCF disbursal volume grows <i aria-hidden="true">&bull;</i> &#128204; T&amp;C: loan below &#8377;1.5 lakh, flat 1% payout &middot; tenure up to 23 months, flat 1% payout &middot; PMAX disbursals, no payout &middot; all slabs inclusive of GST <i aria-hidden="true">&bull;</i> </span>
-        <span class="ticker-seg" aria-hidden="true">&#9889; <b>1% booster</b> on all WhatsApp-sourced files <i aria-hidden="true">&bull;</i> &#128200; Enhanced ROI: <b>12.49%</b> on 10L+ files &middot; <b>11.49%</b> on 15L+ files &middot; <b>10.49%</b> on 18L+ files <i aria-hidden="true">&bull;</i> &#129534; <b>PF 0</b> on all files above 8L <i aria-hidden="true">&bull;</i> &#127873; Quarterly bonus on own-book disbursal: above &#8377;1 Cr <b>&#8377;1,00,000</b> &middot; above &#8377;2 Cr <b>&#8377;2,00,000</b> &middot; above &#8377;3 Cr <b>&#8377;3,00,000</b> <i aria-hidden="true">&bull;</i> &#128175; Unnati: up to <b>100% interest cashback</b> on 3 or more DCF disbursals in the month <i aria-hidden="true">&bull;</i> &#128201; Unnati ROI drops as your monthly DCF disbursal volume grows <i aria-hidden="true">&bull;</i> &#128204; T&amp;C: loan below &#8377;1.5 lakh, flat 1% payout &middot; tenure up to 23 months, flat 1% payout &middot; PMAX disbursals, no payout &middot; all slabs inclusive of GST <i aria-hidden="true">&bull;</i> </span>
+        <span class="ticker-seg">Final payout = base (<b>3.00% to 4.50%</b>) + <b>1% booster</b> on WhatsApp-sourced files <i aria-hidden="true">&bull;</i> ROI <b>12.49%</b> on 10L+ files, <b>11.49%</b> on 15L+, <b>10.49%</b> on 18L+ <i aria-hidden="true">&bull;</i> <b>PF 0</b> on all files above 8L <i aria-hidden="true">&bull;</i> Quarterly bonus on own-book disbursal: <b>&#8377;1,00,000</b> above &#8377;1 Cr, <b>&#8377;2,00,000</b> above &#8377;2 Cr, <b>&#8377;3,00,000</b> above &#8377;3 Cr <i aria-hidden="true">&bull;</i> Unnati: up to <b>100% interest cashback</b> on 3 or more DCF disbursals in the month <i aria-hidden="true">&bull;</i> Unnati ROI drops as your monthly DCF disbursal volume grows <i aria-hidden="true">&bull;</i> T&amp;C: flat 1% payout on loans below &#8377;1.5 lakh or tenure up to 23 months <i aria-hidden="true">&bull;</i> No payout on PMAX disbursals <i aria-hidden="true">&bull;</i> Slabs are by gross disbursal, inclusive of GST <i aria-hidden="true">&bull;</i> </span>
+        <span class="ticker-seg" aria-hidden="true">Final payout = base (<b>3.00% to 4.50%</b>) + <b>1% booster</b> on WhatsApp-sourced files <i aria-hidden="true">&bull;</i> ROI <b>12.49%</b> on 10L+ files, <b>11.49%</b> on 15L+, <b>10.49%</b> on 18L+ <i aria-hidden="true">&bull;</i> <b>PF 0</b> on all files above 8L <i aria-hidden="true">&bull;</i> Quarterly bonus on own-book disbursal: <b>&#8377;1,00,000</b> above &#8377;1 Cr, <b>&#8377;2,00,000</b> above &#8377;2 Cr, <b>&#8377;3,00,000</b> above &#8377;3 Cr <i aria-hidden="true">&bull;</i> Unnati: up to <b>100% interest cashback</b> on 3 or more DCF disbursals in the month <i aria-hidden="true">&bull;</i> Unnati ROI drops as your monthly DCF disbursal volume grows <i aria-hidden="true">&bull;</i> T&amp;C: flat 1% payout on loans below &#8377;1.5 lakh or tenure up to 23 months <i aria-hidden="true">&bull;</i> No payout on PMAX disbursals <i aria-hidden="true">&bull;</i> Slabs are by gross disbursal, inclusive of GST <i aria-hidden="true">&bull;</i> </span>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <div class="card" id="formCard">
-      <h2>Your feedback</h2>
-      <p class="lead">Just a minute of your time. Fields marked <span style="color:#DC2626">*</span> are required.</p>
-
       <div class="field">
         <label class="lab" for="dealerInput">Your dealership <span class="req">*</span></label>
         <div class="combo">
-          <input type="text" id="dealerInput" placeholder="Dealership name or code" autocomplete="off" />
+          <input type="text" id="dealerInput" placeholder="Type name or dealer code" autocomplete="off" />
           <div class="combo-list" id="dealerList"></div>
         </div>
-        <div class="hint">Type your dealership name or code &mdash; pick the match, or if it&rsquo;s not listed just type it in full.</div>
       </div>
 
       <div class="field">
-        <label class="lab">Why did you stop sending files / working with Loans24? <span class="req">*</span></label>
-        <div class="reasons" id="reasonChips"></div>
+        <span class="lab" id="reasonLab">What was the main reason? <span class="req">*</span></span>
+        <div class="reasons" id="reasonChips" role="group" aria-labelledby="reasonLab"></div>
       </div>
 
       <div class="field hidden" id="otherWrap">
@@ -155,16 +160,18 @@
       </div>
 
       <div class="field">
-        <label class="lab" for="details">What can we do to get you back / start doing business again? <span class="req">*</span></label>
-        <textarea id="details" placeholder="Tell us what would bring you back &mdash; better payout, faster disbursal, a dedicated RM, resolving a past issue&hellip;"></textarea>
-        <div class="hint" style="color:var(--i700);font-weight:600">&#11088; This matters to us the most &mdash; your answer here directly shapes what we offer you next.</div>
+        <label class="lab" for="details">What can we do to get you back? <span class="req">*</span></label>
+        <textarea id="details" placeholder="Better payout, faster disbursal&hellip;"></textarea>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div class="field"><label class="lab" for="name">Your name <span class="opt">(optional)</span></label><input type="text" id="name" /></div>
-        <div class="field"><label class="lab" for="contact">Contact number <span class="opt">(optional)</span></label><input type="text" id="contact" /></div>
+      <div class="field">
+        <span class="lab">Your details <span class="opt">(optional)</span></span>
+        <div class="mini">
+          <input type="text" id="name" placeholder="Name" aria-label="Your name (optional)" autocomplete="name" />
+          <input type="text" id="city" placeholder="City" aria-label="City (optional)" />
+          <input type="text" id="contact" class="wide" placeholder="Contact number" aria-label="Contact number (optional)" inputmode="tel" autocomplete="tel" />
+        </div>
       </div>
-      <div class="field"><label class="lab" for="city">City <span class="opt">(optional)</span></label><input type="text" id="city" placeholder="e.g. Delhi" /></div>
 
       <div class="banner" id="err"></div>
       <button class="btn" id="submitBtn" type="button">Submit feedback</button>
@@ -189,7 +196,7 @@
       </div>
     </div>
 
-    <p class="foot">Loans24 &mdash; a Cars24 company. Thank you for being our valued partner.</p>
+    <p class="foot">Loans24, a Cars24 company</p>
   </main>
 
 <script>
@@ -202,10 +209,10 @@
     return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body,keepalive:!!leaving});
   }
   // Dealership list (Name + Dealer Code) loaded from dealers.json in the same folder
-  var DEALERS=[];
+  var DEALERS=[],listPending=true;
 
   var REASONS=["Issue","Payout Related","Holdback Related","Team Issue","Other"];
-  var REASON_LABELS={"Issue":"Service / process issue","Payout Related":"Payout related","Holdback Related":"Holdback related","Team Issue":"Team / relationship","Other":"Other"};
+  var REASON_LABELS={"Issue":"Service issue","Payout Related":"Payout","Holdback Related":"Holdback","Team Issue":"Team issue","Other":"Other"};
   function $(id){return document.getElementById(id);}
   var selectedReason="", lastRecorded="", submittedLead=null, waClickSent=false;
 
@@ -219,11 +226,8 @@
   function render(){
     var raw=inp.value.trim(),q=raw.toLowerCase();
     list.innerHTML="";hl=-1;
-    if(!raw){
-      var e=document.createElement("div");e.className="combo-empty";
-      e.textContent=DEALERS.length?"Type your dealership name or dealer code\u2026":"Loading dealership list\u2026";
-      list.appendChild(e);filtered=[];list.classList.add("open");return;
-    }
+    if(!raw){filtered=[];list.classList.remove("open");return;}
+    if(listPending){var e=document.createElement("div");e.className="combo-empty";e.textContent="Loading dealership list\u2026";list.appendChild(e);}
     // best match first: names/codes that START with the typed text, then ones that contain it
     var starts=[],contains=[];
     for(var i=0;i<DEALERS.length;i++){
@@ -234,7 +238,7 @@
     filtered=starts.concat(contains).slice(0,60);
     filtered.forEach(function(d){var o=document.createElement("div");o.className="combo-opt";o.textContent=d;o.onmousedown=function(ev){ev.preventDefault();pick(d);};list.appendChild(o);});
     var exact=DEALERS.some(function(d){return d.toLowerCase()===q;});
-    if(!exact){var a=document.createElement("div");a.className="combo-opt combo-addrow";var s=document.createElement("span");s.className="combo-add";s.textContent='\u2795 Use "'+raw+'"  \u2014  my dealership isn\u2019t listed';a.appendChild(s);a.onmousedown=function(ev){ev.preventDefault();pick(raw);};list.appendChild(a);}
+    if(!exact){var a=document.createElement("div");a.className="combo-opt combo-addrow";var s=document.createElement("span");s.className="combo-add";s.textContent='Not listed? Use "'+raw+'"';a.appendChild(s);a.onmousedown=function(ev){ev.preventDefault();pick(raw);};list.appendChild(a);}
     list.classList.add("open");
   }
   function pick(d){inp.value=d;list.classList.remove("open");recordSelection();}
@@ -291,8 +295,7 @@
   // Load the full dealership list; combobox updates as soon as it arrives
   fetch("dealers.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
     DEALERS=Array.isArray(d)?d:[];
-    if(document.activeElement===inp){render();}
-  }).catch(function(){});
+  }).catch(function(){}).then(function(){listPending=false;if(document.activeElement===inp)render();});
 </script>
 </body>
 </html>
