@@ -70,10 +70,10 @@
       <div class="field">
         <label class="lab" for="dealerInput">Your dealership <span class="req">*</span></label>
         <div class="combo">
-          <input type="text" id="dealerInput" placeholder="Type to search &mdash; or type your full name if it isn&rsquo;t listed" autocomplete="off" />
+          <input type="text" id="dealerInput" placeholder="Type your dealership name or dealer code" autocomplete="off" />
           <div class="combo-list" id="dealerList"></div>
         </div>
-        <div class="hint">Can&rsquo;t find your dealership? Just type the full name.</div>
+        <div class="hint">Type your dealership name or code &mdash; pick the match, or if it&rsquo;s not listed just type it in full.</div>
       </div>
 
       <div class="field">
@@ -140,14 +140,23 @@
   var inp=$("dealerInput"),list=$("dealerList"),filtered=[],hl=-1;
   function render(){
     var raw=inp.value.trim(),q=raw.toLowerCase();
-    filtered=DEALERS.filter(function(d){return d.toLowerCase().indexOf(q)>=0;}).slice(0,60);
     list.innerHTML="";hl=-1;
-    if(filtered.length===0 && !raw){var e=document.createElement("div");e.className="combo-empty";e.textContent="Start typing your dealership name\u2026";list.appendChild(e);}
-    else{
-      filtered.forEach(function(d){var o=document.createElement("div");o.className="combo-opt";o.textContent=d;o.onmousedown=function(ev){ev.preventDefault();pick(d);};list.appendChild(o);});
-      var exact=DEALERS.some(function(d){return d.toLowerCase()===q;});
-      if(raw && !exact){var a=document.createElement("div");a.className="combo-opt combo-addrow";var s=document.createElement("span");s.className="combo-add";s.textContent='\u2795 Use "'+raw+'"  \u2014  my dealership isn\u2019t listed';a.appendChild(s);a.onmousedown=function(ev){ev.preventDefault();pick(raw);};list.appendChild(a);}
+    if(!raw){
+      var e=document.createElement("div");e.className="combo-empty";
+      e.textContent=DEALERS.length?"Type your dealership name or dealer code\u2026":"Loading dealership list\u2026";
+      list.appendChild(e);filtered=[];list.classList.add("open");return;
     }
+    // best match first: names/codes that START with the typed text, then ones that contain it
+    var starts=[],contains=[];
+    for(var i=0;i<DEALERS.length;i++){
+      var dl=DEALERS[i].toLowerCase(),idx=dl.indexOf(q);
+      if(idx===0)starts.push(DEALERS[i]);
+      else if(idx>0)contains.push(DEALERS[i]);
+    }
+    filtered=starts.concat(contains).slice(0,60);
+    filtered.forEach(function(d){var o=document.createElement("div");o.className="combo-opt";o.textContent=d;o.onmousedown=function(ev){ev.preventDefault();pick(d);};list.appendChild(o);});
+    var exact=DEALERS.some(function(d){return d.toLowerCase()===q;});
+    if(!exact){var a=document.createElement("div");a.className="combo-opt combo-addrow";var s=document.createElement("span");s.className="combo-add";s.textContent='\u2795 Use "'+raw+'"  \u2014  my dealership isn\u2019t listed';a.appendChild(s);a.onmousedown=function(ev){ev.preventDefault();pick(raw);};list.appendChild(a);}
     list.classList.add("open");
   }
   function pick(d){inp.value=d;list.classList.remove("open");recordSelection();}
