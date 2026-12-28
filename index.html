@@ -77,9 +77,19 @@
   .wa-fab-ic svg{width:36px;height:36px;fill:#fff}
   .wa-fab-tx{margin-top:-9px;background:#075E54;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:6px 10px;border-radius:99px;white-space:nowrap}
   .wa-fab:hover .wa-fab-ic{background:#1EBE5A}
+  /* pop-up: waits .3s for the button, opens in .25s, stays 2s, folds back into the button in .25s */
+  .wa-pop{position:absolute;right:calc(100% + 6px);top:32px;width:max-content;max-width:calc(100vw - 116px);background:#075E54;color:#fff;font-size:13px;font-weight:700;line-height:1.3;
+    padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px -8px rgba(7,94,84,.6);transform-origin:calc(100% + 38px) 50%;animation:wapop 2.5s .3s both}
+  .wa-pop::after{content:"";position:absolute;right:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:#075E54;transform:rotate(45deg);border-radius:2px}
   .has-fab main.wrap{padding-bottom:112px}
+  @keyframes wapop{
+    0%{opacity:0;visibility:hidden;transform:translateY(-50%) scale(.1);animation-timing-function:cubic-bezier(.2,1.3,.4,1)}
+    10%,90%{opacity:1;visibility:visible;transform:translateY(-50%) scale(1);animation-timing-function:ease-in}
+    100%{opacity:0;visibility:hidden;transform:translateY(-50%) scale(.1)}
+  }
+  @keyframes wapopfade{0%,100%{opacity:0;visibility:hidden;transform:translateY(-50%)}10%,90%{opacity:1;visibility:visible;transform:translateY(-50%)}}
   @keyframes fabin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
-  @media (prefers-reduced-motion:reduce){.wa-fab{animation:none}}
+  @media (prefers-reduced-motion:reduce){.wa-fab{animation:none}.wa-pop{animation-name:wapopfade}}
   /* Payout strip + scrolling offers ticker in the header */
   header .wrap{padding-bottom:0}
   .payout{margin-top:10px}
@@ -214,6 +224,7 @@
   <a class="wa-fab" id="waFab" href="https://shorturl.at/V3KOA" target="_blank" rel="noopener" aria-label="Give a lead on WhatsApp" hidden>
     <span class="wa-fab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.892c0 2.096.549 4.142 1.595 5.945L0 24l6.304-1.654a11.881 11.881 0 005.684 1.448h.005c6.582 0 11.941-5.359 11.944-11.893 0-3.18-1.239-6.165-3.489-8.411"/></svg></span>
     <span class="wa-fab-tx">Give lead</span>
+    <span class="wa-pop" id="waPop">Share loan file on WhatsApp</span>
   </a>
 
 <script>
@@ -233,10 +244,11 @@
   function $(id){return document.getElementById(id);}
   var selectedReason="", lastRecorded="", submittedLead=null, waLogged={};
   var dealerDone=false; // true once a dealership is picked, or typed and the field is left
+  var otherDone=false;  // same for the "Other" text
 
   // Both questions must be answered. "Other" counts only when the dealer has written what it is.
   function bothAnswered(){
-    return dealerDone && !!inp.value.trim() && !!selectedReason && (selectedReason!=="Other" || !!$("reasonOther").value.trim());
+    return dealerDone && !!inp.value.trim() && !!selectedReason && (selectedReason!=="Other" || otherDone);
   }
   function syncFab(){
     var on=bothAnswered() && !$("formCard").classList.contains("hidden");
@@ -282,7 +294,9 @@
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")recordSelection();});
   inp.addEventListener("focus",render);
   inp.addEventListener("input",function(){dealerDone=false;syncFab();render();});
-  $("reasonOther").addEventListener("input",syncFab);
+  $("reasonOther").addEventListener("input",function(){otherDone=false;syncFab();});
+  $("reasonOther").addEventListener("blur",function(){otherDone=!!this.value.trim();syncFab();});
+  $("reasonOther").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();this.blur();}});
   inp.addEventListener("blur",function(){dealerDone=!!inp.value.trim();syncFab();setTimeout(function(){list.classList.remove("open");recordSelection();},150);});
   inp.addEventListener("keydown",function(ev){
     var opts=list.querySelectorAll(".combo-opt");
@@ -310,7 +324,7 @@
   };
   function fail(m){var err=$("err");err.textContent=m;err.classList.add("show");}
   $("againBtn").onclick=function(){
-    inp.value="";selectedReason="";lastRecorded="";dealerDone=false;$("reasonOther").value="";$("details").value="";$("name").value="";$("contact").value="";$("city").value="";
+    inp.value="";selectedReason="";lastRecorded="";dealerDone=false;otherDone=false;$("reasonOther").value="";$("details").value="";$("name").value="";$("contact").value="";$("city").value="";
     var ch=$("reasonChips").children;for(var i=0;i<ch.length;i++)ch[i].classList.remove("sel");
     $("otherWrap").classList.add("hidden");$("okCard").classList.add("hidden");$("formCard").classList.remove("hidden");syncFab();window.scrollTo(0,0);
   };
